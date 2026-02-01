@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1
+            <title>동물 소리</title>
+    </head>
+    <body>
+        <h1>동물 소리</h1>
+        <input id="name" type="text" placeholder="동물 이름 입력 (예: cat, dog)">
+        <button onclick="playSound()">소리 재생</button>
+        <div id="sound"></div>
+
+        <script>
+    // 버튼 클릭 시 실행
+    function playSound() {
+        // 1) 입력값 읽기
+        const name = document.getElementById('name').value;
+
+        // 2) 서버 API 호출
+        fetch(`http://localhost:3000/sound/${name}`)
+            // 3) JSON 응답 변환
+            .then(response => response.json())
+            // 4) 결과 표시
+            .then(data => {
+                console.log(data); // {sound: "..."}
+                document.getElementById('sound').innerHTML = data.sound;
+            });
+    }
+</script>
+    </body>
+</html>
+
+dy>
+</html>
+
+dy>
+</html>

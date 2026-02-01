@@ -1,0 +1,19 @@
+{
+  "editor.tokenColorCustomizations": {
+    "comments": "#4EC9B0",
+    "textMateRules": [
+      {
+        "scope": [
+          "comment",
+          "comment.line",
+          "comment.block",
+          "punctuation.definition.comment"
+        ],
+        "settings": {
+          "foreground": "#4EC9B0",
+          "fontStyle": "italic"
+        }
+      }
+    ]
+  }
+}
