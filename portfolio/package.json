@@ -1,0 +1,31 @@
+{
+  "name": "wonjin-park-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/validate-content.ts && tsx --test tests/content.test.ts",
+    "test:content": "tsx scripts/validate-content.ts",
+    "test:unit": "tsx --test tests/content.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.2.11",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@playwright/test": "^1.55.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.2.11",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
