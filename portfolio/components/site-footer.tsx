@@ -16,7 +16,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <div className="footer-links">
           {profileLinks.map((profile) => (
             <a href={profile.href} key={profile.href} rel="noreferrer">
-              GitHub / {profile.label} <span aria-hidden="true">↗</span>
+              {profile.platform} / {profile.label} <span aria-hidden="true">↗</span>
             </a>
           ))}
           <a href="/resume/Park_Wonjin_Resume_JA.pdf" download>

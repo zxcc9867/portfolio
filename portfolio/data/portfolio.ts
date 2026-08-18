@@ -1,5 +1,5 @@
 import type {
-  CaseStudy,
+  AchievementDetail,
   Certification,
   ImpactMetric,
   LocalizedText,
@@ -15,12 +15,14 @@ export const impactMetrics: ImpactMetric[] = [
     value: "30 → 2 min",
     label: l("Sandbox発行", "Sandbox 발급", "Sandbox provisioning"),
     detail: l("リードタイム93%短縮・手動エラー0%", "리드타임 93% 단축·수작업 오류 0%", "93% faster with 0% manual errors"),
+    chart: { before: 30, after: 2, unit: "min" },
   },
   {
     id: "deployment",
     value: "30 → 5 min",
     label: l("サーバーレス移行後のデプロイ", "서버리스 전환 후 배포", "Deployment after serverless migration"),
     detail: l("月額43 USD削減・所要時間83%短縮", "월 43 USD 절감·소요 시간 83% 단축", "USD 43/month saved and 83% faster"),
+    chart: { before: 30, after: 5, unit: "min" },
   },
   {
     id: "access",
@@ -57,9 +59,10 @@ export const deliveryLoop = [
   },
 ];
 
-export const caseStudies: CaseStudy[] = [
+export const achievements: AchievementDetail[] = [
   {
     slug: "aws-cost-optimization-agent",
+    kind: "professional",
     visibility: "professional-sanitized",
     title: l("AWS基盤コスト最適化AIエージェント", "AWS 기반 비용 최적화 AI 에이전트", "AWS Cost Optimization AI Agent"),
     kicker: l("Professional · Sanitized", "Professional · Sanitized", "Professional · Sanitized"),
@@ -133,6 +136,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "aws-sandbox-self-service",
+    kind: "professional",
     visibility: "professional-sanitized",
     title: l("AWS Sandbox Self-Service Automation", "AWS Sandbox Self-Service Automation", "AWS Sandbox Self-Service Automation"),
     kicker: l("Professional · Sanitized", "Professional · Sanitized", "Professional · Sanitized"),
@@ -202,6 +206,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "market-lens",
+    kind: "personal",
     visibility: "private",
     title: l("Market Lens / Stock Dashboard", "Market Lens / Stock Dashboard", "Market Lens / Stock Dashboard"),
     kicker: l("Private Personal Build · Sanitized", "Private Personal Build · Sanitized", "Private Personal Build · Sanitized"),
@@ -363,6 +368,6 @@ export const visibilityLabels: Record<ProjectVisibility, LocalizedText> = {
   lab: l("AI Lab", "AI Lab", "AI Lab"),
 };
 
-export function getCaseStudy(slug: string) {
-  return caseStudies.find((study) => study.slug === slug);
+export function getAchievement(slug: string) {
+  return achievements.find((achievement) => achievement.slug === slug);
 }

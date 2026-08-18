@@ -1,4 +1,4 @@
-import { caseStudies, impactMetrics, publicBuilds } from "@/data/portfolio";
+import { achievements, impactMetrics, publicBuilds } from "@/data/portfolio";
 import { locales } from "@/lib/i18n";
 import type { LocalizedText } from "@/types/portfolio";
 
@@ -19,7 +19,7 @@ function checkUrl(href: string, path: string, errors: string[]) {
 
 export function validatePortfolioContent() {
   const errors: string[] = [];
-  const caseSlugs = new Set<string>();
+  const achievementSlugs = new Set<string>();
   const impactIds = new Set(impactMetrics.map((metric) => metric.id));
 
   for (const metric of impactMetrics) {
@@ -27,30 +27,30 @@ export function validatePortfolioContent() {
     checkLocalized(metric.detail, `impact.${metric.id}.detail`, errors);
   }
 
-  for (const study of caseStudies) {
-    if (caseSlugs.has(study.slug)) errors.push(`duplicate case-study slug: ${study.slug}`);
-    caseSlugs.add(study.slug);
-    checkLocalized(study.title, `case.${study.slug}.title`, errors);
-    checkLocalized(study.summary, `case.${study.slug}.summary`, errors);
-    checkLocalized(study.problem, `case.${study.slug}.problem`, errors);
-    checkLocalized(study.stakeholders, `case.${study.slug}.stakeholders`, errors);
-    checkLocalized(study.role, `case.${study.slug}.role`, errors);
-    checkLocalized(study.disclosure, `case.${study.slug}.disclosure`, errors);
-    study.constraints.forEach((item, index) => checkLocalized(item, `case.${study.slug}.constraints.${index}`, errors));
-    study.decisions.forEach((decision, index) => {
-      checkLocalized(decision.title, `case.${study.slug}.decisions.${index}.title`, errors);
-      checkLocalized(decision.detail, `case.${study.slug}.decisions.${index}.detail`, errors);
-      checkLocalized(decision.tradeoff, `case.${study.slug}.decisions.${index}.tradeoff`, errors);
+  for (const achievement of achievements) {
+    if (achievementSlugs.has(achievement.slug)) errors.push(`duplicate achievement slug: ${achievement.slug}`);
+    achievementSlugs.add(achievement.slug);
+    checkLocalized(achievement.title, `achievement.${achievement.slug}.title`, errors);
+    checkLocalized(achievement.summary, `achievement.${achievement.slug}.summary`, errors);
+    checkLocalized(achievement.problem, `achievement.${achievement.slug}.problem`, errors);
+    checkLocalized(achievement.stakeholders, `achievement.${achievement.slug}.stakeholders`, errors);
+    checkLocalized(achievement.role, `achievement.${achievement.slug}.role`, errors);
+    checkLocalized(achievement.disclosure, `achievement.${achievement.slug}.disclosure`, errors);
+    achievement.constraints.forEach((item, index) => checkLocalized(item, `achievement.${achievement.slug}.constraints.${index}`, errors));
+    achievement.decisions.forEach((decision, index) => {
+      checkLocalized(decision.title, `achievement.${achievement.slug}.decisions.${index}.title`, errors);
+      checkLocalized(decision.detail, `achievement.${achievement.slug}.decisions.${index}.detail`, errors);
+      checkLocalized(decision.tradeoff, `achievement.${achievement.slug}.decisions.${index}.tradeoff`, errors);
     });
-    study.architecture.forEach((node, index) => {
-      checkLocalized(node.label, `case.${study.slug}.architecture.${index}.label`, errors);
-      if (node.detail) checkLocalized(node.detail, `case.${study.slug}.architecture.${index}.detail`, errors);
+    achievement.architecture.forEach((node, index) => {
+      checkLocalized(node.label, `achievement.${achievement.slug}.architecture.${index}.label`, errors);
+      if (node.detail) checkLocalized(node.detail, `achievement.${achievement.slug}.architecture.${index}.detail`, errors);
     });
-    study.operations.forEach((item, index) => checkLocalized(item, `case.${study.slug}.operations.${index}`, errors));
-    study.outcomes.forEach((item, index) => checkLocalized(item, `case.${study.slug}.outcomes.${index}`, errors));
-    study.reflection.forEach((item, index) => checkLocalized(item, `case.${study.slug}.reflection.${index}`, errors));
-    for (const impactId of study.impactIds) {
-      if (!impactIds.has(impactId)) errors.push(`case.${study.slug} references unknown impact: ${impactId}`);
+    achievement.operations.forEach((item, index) => checkLocalized(item, `achievement.${achievement.slug}.operations.${index}`, errors));
+    achievement.outcomes.forEach((item, index) => checkLocalized(item, `achievement.${achievement.slug}.outcomes.${index}`, errors));
+    achievement.reflection.forEach((item, index) => checkLocalized(item, `achievement.${achievement.slug}.reflection.${index}`, errors));
+    for (const impactId of achievement.impactIds) {
+      if (!impactIds.has(impactId)) errors.push(`achievement.${achievement.slug} references unknown impact: ${impactId}`);
     }
   }
 
@@ -68,7 +68,7 @@ export function validatePortfolioContent() {
     }
   }
 
-  const serialized = JSON.stringify({ caseStudies, publicBuilds });
+  const serialized = JSON.stringify({ achievements, publicBuilds });
   for (const forbidden of ["movie-site", "AI-Agent-Dev", "Stock-Dashboard"]) {
     if (serialized.includes(forbidden)) errors.push(`forbidden repository identifier is public: ${forbidden}`);
   }

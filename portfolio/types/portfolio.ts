@@ -8,6 +8,8 @@ export type ProjectVisibility =
   | "professional-sanitized"
   | "lab";
 
+export type AchievementKind = "professional" | "personal";
+
 export interface ExternalLink {
   label: LocalizedText;
   href: string;
@@ -19,6 +21,7 @@ export interface ImpactMetric {
   value: string;
   label: LocalizedText;
   detail: LocalizedText;
+  chart?: { before: number; after: number; unit: string };
 }
 
 export interface ArchitectureNode {
@@ -32,8 +35,9 @@ export interface Decision {
   tradeoff: LocalizedText;
 }
 
-export interface CaseStudy {
+export interface AchievementDetail {
   slug: string;
+  kind: AchievementKind;
   visibility: ProjectVisibility;
   title: LocalizedText;
   kicker: LocalizedText;

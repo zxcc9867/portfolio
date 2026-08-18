@@ -47,10 +47,20 @@ export function SiteHeader({ locale }: Props) {
         </button>
 
         <nav className={open ? "primary-nav is-open" : "primary-nav"} id="primary-navigation" aria-label="Primary">
-          <Link href={`/${locale}#case-studies` as Route} onClick={() => setOpen(false)}>{labels.work}</Link>
-          <Link href={`/${locale}#approach` as Route} onClick={() => setOpen(false)}>{labels.approach}</Link>
-          <Link href={`/${locale}#career` as Route} onClick={() => setOpen(false)}>{labels.career}</Link>
-          <Link href={`/${locale}#builds` as Route} onClick={() => setOpen(false)}>{labels.builds}</Link>
+          {[
+            { href: `/${locale}`, label: labels.about, exact: true },
+            { href: `/${locale}/achievements`, label: labels.achievements },
+            { href: `/${locale}/certifications`, label: labels.certifications },
+          ].map((item) => (
+            <Link
+              className={(item.exact ? pathname === item.href : pathname.startsWith(item.href)) ? "is-active" : undefined}
+              href={item.href as Route}
+              key={item.href}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
           <a className="nav-resume" href="/resume/Park_Wonjin_Resume_JA.pdf" download>
             {labels.resume}
           </a>

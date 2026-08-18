@@ -7,7 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Cloud Engineer building toward Forward Deployed Engineering.",
     start_url: "/ja",
     display: "standalone",
-    background_color: "#06100d",
-    theme_color: "#06100d",
+    background_color: "#070b14",
+    theme_color: "#070b14",
+    icons: [{ src: "/icon", sizes: "64x64", type: "image/png" }],
   };
 }
